@@ -2,7 +2,7 @@
 
 ## Авторизация пользователя.
 
-### 1.
+### 1 этап авторизации.
 На первом этапе инициализируется VK Sdk с помощью метода
 VKSdk.processOpen(url, fromApplication: UIApplication.OpenURLOptionsKey.sourceApplication.rawValue).
 
@@ -12,7 +12,7 @@ sourceApplication содержит идентификатор пакета пр�
 
 Этот метод необходимо поместить в файле SceneDelegate, используя метод scene(openURLContexts). В проектах версии ниже iOS 13 соответствующие манипуляции нужно проводить в файле AppDelegate, используя метод application(open).
 
-### 2.
+### 2 этап авторизации.
 Второй этап требует инициализировать VK Sdk с помощью App ID. Здесь затрагиваются методы делегатов VKSdkDelegate и VKSdkUIDelegate в VK Sdk.
 
 Для реализации этих методов в проекте был создан отдельный файл под названием AuthenticationService.swift. Он будет являться сервисом для авторизации и регистрации через VK. В этом файле класс AuthenticationService и содержит внутри себя App ID, а также вычисляемые свойства для получения токена и ID пользователя. Этот класс обязан наследоваться от NSObject по требованию VK Sdk.
