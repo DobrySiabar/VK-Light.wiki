@@ -23,7 +23,6 @@ vkSdk.uiDelegate = self
 
 Класс AuthenticationService соответствует протоколам, которые являются делегатами, необходимыми при работе с VK Sdk. Возможно зарегистрировать множество VKSdkDelegate, но VKSdkUIDelegate делегат должен быть единственным. Полное описание протоколов VKSdkDelegate и VKSdkUIDelegate находится [здесь](https://cocoadocs.org/docsets/VK-ios-sdk/1.3.17/) или [здесь](http://vkcom.github.io/vk-ios-sdk/index.html).
 Протокол VKSdkDelegate содержит требование по реализации методов vkSdkAccessAuthorizationFinished и vkSdkUserAuthorizationFailed.
-Первый , второй .
 
 Протокол VKSdkUIDelegate содержит требование по реализации методов vkSdkShouldPresent и vkSdkNeedCaptchaEnter.
 
