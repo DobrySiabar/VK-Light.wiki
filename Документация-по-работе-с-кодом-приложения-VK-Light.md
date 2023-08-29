@@ -2,7 +2,7 @@
 
 ## Авторизация пользователя.
 
-### 1 этап авторизации.
+### 1 этап авторизации
 На первом этапе инициализируется VK Sdk с помощью метода
 VKSdk.processOpen(url, fromApplication: UIApplication.OpenURLOptionsKey.sourceApplication.rawValue).
 
@@ -12,7 +12,7 @@ sourceApplication содержит идентификатор пакета пр�
 
 Этот метод необходимо поместить в файле SceneDelegate, используя метод scene(openURLContexts). В проектах версии ниже iOS 13 соответствующие манипуляции нужно проводить в файле AppDelegate, используя метод application(open).
 
-### 2 этап авторизации.
+### 2 этап авторизации
 Второй этап требует инициализировать VK Sdk с помощью App ID. Здесь затрагиваются методы делегатов VKSdkDelegate и VKSdkUIDelegate в VK Sdk.
 
 Для реализации этих методов в проекте был создан отдельный файл под названием AuthenticationService.swift. Он будет являться сервисом для авторизации и регистрации через VK. В этом файле класс AuthenticationService и содержит внутри себя App ID, а также вычисляемые свойства для получения токена и ID пользователя. Этот класс обязан наследоваться от NSObject по требованию VK Sdk.
@@ -26,7 +26,7 @@ vkSdk.uiDelegate = self
 
 Протокол VKSdkUIDelegate содержит требование по реализации методов vkSdkShouldPresent и vkSdkNeedCaptchaEnter.
 
-### Начальный экран.
+### Начальный экран
 В проекте не используется Main.storyboard, а инициализация начального экрана происходит через код в SceneDelegate. Сториборды в проекте применяются.
 
 В проекте стартовым экраном является класс MainViewController. Файл Main.storyboard удалён из проекта, в Targets в секции Main interface удалено поле Main. Это явно указывает компилятору, что начальный экран изменён. Для корректной работы проекта в файле Info.plist нужно также удалить ключ с именем Storyboard name.
@@ -35,7 +35,7 @@ vkSdk.uiDelegate = self
 ### MainViewController 
 Он отвечает за начальные преднастройки проекта для корректной работы VK Sdk, работа с токенами и прочее.
 
-### Запуск приложения.
+### Запуск приложения
 При каждом запуске приложения необходимо проверять, доступна ли предыдущая сессия. Это является проверкой, авторизирован ли пользователь. Для этого используется метод VKSdk.wakeUpSession, который принимает scope - массив значений типа String, в котором описываются права доступа. Полный список scope находится [здесь](https://dev.vk.com/ru/reference/access-rights). 
 
 Для работы с этим методом, в классе AuthenticationService создается метод wakeUpSession(), в котором вызывается метод с тем же названием, но является частью библиотеки VK. Сам метод вызывается в MainViewController при запуске приложения.
@@ -45,15 +45,15 @@ vkSdk.uiDelegate = self
 ### Состояние initialized
 Оно говорит нам о том, что VK SDK готово к работе, и можно авторизовать пользователя. Для этого используется метод VKSdk.authorize(scope), который и вызывается в switch блоке. После вызова этого метода происходит вызов другого метода под названием vkSdkShouldPresent. Это метод, который находится в протоколе VKSdkUIDelegate. В нём необходимо открыть окно авторизации.
 
-### Состояние authorized.
+### Состояние authorized
 При состоянии authorized происходит вызов delegate?.authenticationServiceSignIn(). Делегатом является класс, который подписан под протокол AuthenticationServiceDelegate. В проекте таким классом является MainViewController. При вызове этого метода внутри класса происходит инициализация и демонстрация Tab bar. Это контроллер, в котором распределены все основные экраны, которые необходимы при непосредственном использовании приложения и работе с VK API.
 
-### vkSdkShouldPresent.
+### vkSdkShouldPresent
 Метод vkSdkShouldPresent передает view controller из VK SDK, предназначенный для авторизации пользователя. В нём происходит вызов delegate?.authenticationServiceShouldShow(viewController: controller). Это метод, описанный в MainViewController, и в нём происходит открытие переданного view controller с помощью следующего кода:
 let window = UIApplication.shared.windows.first
 window?.rootViewController?.present(viewController, animated: true, completion: nil)
 
-### После авторизации.
+### После авторизации
 После успешной авторизации пользователя срабатывает метод vkSdkAccessAuthorizationFinished. В этом методе следует открыть экран с Tab bar для дальнейшего использования приложения. На этом этапе работа с авторизацией пользователя закончена. Можно использовать VK API для загрузки контента из социальной сети.
 
 В проекте в методе происходит вызов delegate?.authenticationServiceSignIn(). В нём происходит инициализация и демонстрация Tab bar.
